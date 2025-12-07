@@ -5,6 +5,8 @@ using TMPro;
 
 public class AIMessageUI : MonoBehaviour
 {
+    public static AIMessageUI Instance { get; private set; }
+
     [SerializeField] private TextMeshProUGUI messageText;
 
     [Header("Display Settings")]
@@ -14,6 +16,14 @@ public class AIMessageUI : MonoBehaviour
 
     private void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+
         if (messageText != null)
         {
             messageText.text = "";

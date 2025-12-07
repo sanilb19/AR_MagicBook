@@ -120,7 +120,7 @@ Material:
     - _WorldPosition: 0
     - _ZWrite: 1
     m_Colors:
-    - _BaseColor: {r: 0, g: 0.78431374, b: 1, a: 1}
+    - _BaseColor: {r: 0, g: 0.7843137, b: 1, a: 1}
     - _BasePatternColor: {r: 0.01773358, g: 0.3850016, b: 0.60294116, a: 1}
     - _CenterGridColor: {r: 0.45588237, g: 0.45588237, b: 0.45588237, a: 1}
     - _CenterLineColor: {r: 0.8897059, g: 0.8897059, b: 0.8897059, a: 1}
