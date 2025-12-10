@@ -81,6 +81,19 @@ public class JournalUI : MonoBehaviour
             journalPanel.SetActive(true);
             UpdateInventoryDisplay();
             UpdateButtonStates();
+
+            VRJournalPositioner positioner = GetComponent<VRJournalPositioner>();
+            if (positioner != null)
+            {
+                positioner.PositionInFrontOfCamera();
+            }
+
+            if (SoundManager.Instance != null)
+            {
+                SoundManager.Instance.PlayJournalOpen();
+            }
+
+            Debug.Log("[JournalUI] Journal opened");
         }
     }
 
@@ -89,6 +102,13 @@ public class JournalUI : MonoBehaviour
         if (journalPanel != null)
         {
             journalPanel.SetActive(false);
+
+            if (SoundManager.Instance != null)
+            {
+                SoundManager.Instance.PlayJournalClose();
+            }
+
+            Debug.Log("[JournalUI] Journal closed");
         }
     }
 
@@ -136,6 +156,12 @@ public class JournalUI : MonoBehaviour
     private void OnContinueClicked()
     {
         Debug.Log("[JournalUI] Continue clicked");
+
+        if (SoundManager.Instance != null)
+        {
+            SoundManager.Instance.PlayButtonClick();
+        }
+
         HideJournal();
 
         if (CompanionController.Instance != null)
@@ -150,6 +176,11 @@ public class JournalUI : MonoBehaviour
 
         if (InventoryManager.Instance != null && InventoryManager.Instance.SpendTreats(treatCost))
         {
+            if (SoundManager.Instance != null)
+            {
+                SoundManager.Instance.PlayButtonClick();
+            }
+
             HideJournal();
 
             if (CompanionController.Instance != null)
@@ -162,6 +193,12 @@ public class JournalUI : MonoBehaviour
     private void OnDoTaskClicked()
     {
         Debug.Log("[JournalUI] Do Task clicked");
+
+        if (SoundManager.Instance != null)
+        {
+            SoundManager.Instance.PlayButtonClick();
+        }
+
         HideJournal();
 
         if (CompanionController.Instance != null)
@@ -173,6 +210,12 @@ public class JournalUI : MonoBehaviour
     private void OnLearnClicked()
     {
         Debug.Log("[JournalUI] Learn clicked");
+
+        if (SoundManager.Instance != null)
+        {
+            SoundManager.Instance.PlayButtonClick();
+        }
+
         HideJournal();
 
         if (CompanionController.Instance != null)
@@ -184,6 +227,12 @@ public class JournalUI : MonoBehaviour
     private void OnAnswerClicked()
     {
         Debug.Log("[JournalUI] Answer/Share clicked");
+
+        if (SoundManager.Instance != null)
+        {
+            SoundManager.Instance.PlayButtonClick();
+        }
+
         HideJournal();
 
         if (CompanionController.Instance != null)

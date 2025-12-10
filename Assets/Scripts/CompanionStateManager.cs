@@ -62,10 +62,6 @@ public class CompanionStateManager : MonoBehaviour
         switch (to)
         {
             case CompanionState.WaitingForInput:
-                if (JournalUI.Instance != null && from != CompanionState.Idle)
-                {
-                    JournalUI.Instance.ShowJournal();
-                }
                 break;
 
             case CompanionState.ExecutingTask:

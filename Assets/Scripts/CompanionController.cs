@@ -59,7 +59,11 @@ public class CompanionController : MonoBehaviour
             companionAnimator.PlayWave();
         }
 
-        if (audioSource != null && welcomeSound != null)
+        if (SoundManager.Instance != null)
+        {
+            SoundManager.Instance.PlayWelcome();
+        }
+        else if (audioSource != null && welcomeSound != null)
         {
             audioSource.PlayOneShot(welcomeSound);
         }
@@ -92,6 +96,10 @@ public class CompanionController : MonoBehaviour
         if (JournalUI.Instance != null)
         {
             JournalUI.Instance.ShowJournal();
+            if (SoundManager.Instance != null)
+            {
+                SoundManager.Instance.PlayJournalOpen();
+            }
         }
 
         Debug.Log("[CompanionController] Welcome sequence complete!");
@@ -174,6 +182,11 @@ public class CompanionController : MonoBehaviour
             companionAnimator.PlayHappyReaction();
         }
 
+        if (SoundManager.Instance != null)
+        {
+            SoundManager.Instance.PlayHappy();
+        }
+
         if (AIMessageUI.Instance != null)
         {
             AIMessageUI.Instance.ShowMessage(null, "Yay! Thank you for the treat!", null);
@@ -197,11 +210,6 @@ public class CompanionController : MonoBehaviour
         {
             CompanionStateManager.Instance.SetState(CompanionState.WaitingForInput);
         }
-
-        if (JournalUI.Instance != null)
-        {
-            JournalUI.Instance.ShowJournal();
-        }
     }
 
     private IEnumerator DoTaskSequence()
@@ -214,6 +222,11 @@ public class CompanionController : MonoBehaviour
         if (companionAnimator != null)
         {
             companionAnimator.PlayExcitedReaction();
+        }
+
+        if (SoundManager.Instance != null)
+        {
+            SoundManager.Instance.PlayExcited();
         }
 
         if (AIMessageUI.Instance != null)
@@ -239,11 +252,6 @@ public class CompanionController : MonoBehaviour
         {
             CompanionStateManager.Instance.SetState(CompanionState.WaitingForInput);
         }
-
-        if (JournalUI.Instance != null)
-        {
-            JournalUI.Instance.ShowJournal();
-        }
     }
 
     private IEnumerator LearnSequence()
@@ -256,6 +264,11 @@ public class CompanionController : MonoBehaviour
         if (companionAnimator != null)
         {
             companionAnimator.PlayClap();
+        }
+
+        if (SoundManager.Instance != null)
+        {
+            SoundManager.Instance.PlayExcited();
         }
 
         if (AIMessageUI.Instance != null)
@@ -281,11 +294,6 @@ public class CompanionController : MonoBehaviour
         {
             CompanionStateManager.Instance.SetState(CompanionState.WaitingForInput);
         }
-
-        if (JournalUI.Instance != null)
-        {
-            JournalUI.Instance.ShowJournal();
-        }
     }
 
     private IEnumerator AnswerSequence()
@@ -298,6 +306,11 @@ public class CompanionController : MonoBehaviour
         if (companionAnimator != null)
         {
             companionAnimator.PlayClap();
+        }
+
+        if (SoundManager.Instance != null)
+        {
+            SoundManager.Instance.PlayExcited();
         }
 
         if (AIMessageUI.Instance != null)
@@ -322,11 +335,6 @@ public class CompanionController : MonoBehaviour
         if (CompanionStateManager.Instance != null)
         {
             CompanionStateManager.Instance.SetState(CompanionState.WaitingForInput);
-        }
-
-        if (JournalUI.Instance != null)
-        {
-            JournalUI.Instance.ShowJournal();
         }
     }
 }

@@ -35,6 +35,11 @@ public class GameManagerSetupHelper : EditorWindow
         InventoryManager inventory = gm.AddComponent<InventoryManager>();
         RewardSystem rewards = gm.AddComponent<RewardSystem>();
         CompanionStateManager stateManager = gm.AddComponent<CompanionStateManager>();
+        SoundManager soundManager = gm.AddComponent<SoundManager>();
+        VoiceBackendConnection voiceBackend = gm.AddComponent<VoiceBackendConnection>();
+        HandGestureController handGesture = gm.AddComponent<HandGestureController>();
+        JournalGestureOpener journalOpener = gm.AddComponent<JournalGestureOpener>();
+        
         AudioSource audioSource = gm.AddComponent<AudioSource>();
         audioSource.playOnAwake = false;
 
@@ -72,6 +77,7 @@ public class GameManagerSetupHelper : EditorWindow
 
         controller.audioSource = audioSource;
         rewards.rewardAudioSource = audioSource;
+        soundManager.uiAudioSource = audioSource;
 
         string energyShotPath = "Assets/Prefabs/EnergyShot.prefab";
         GameObject energyShot = AssetDatabase.LoadAssetAtPath<GameObject>(energyShotPath);

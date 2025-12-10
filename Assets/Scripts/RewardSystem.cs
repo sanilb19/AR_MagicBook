@@ -57,6 +57,8 @@ public class RewardSystem : MonoBehaviour
             {
                 rewardAudioSource.PlayOneShot(confettiSound);
             }
+
+            TriggerBuddyCelebration();
         }
 
         yield return new WaitForSeconds(0.3f);
@@ -85,6 +87,11 @@ public class RewardSystem : MonoBehaviour
         {
             InventoryManager.Instance.AddCoins(coinRewardAmount);
             InventoryManager.Instance.AddTreats(treatRewardAmount);
+
+            if (SoundManager.Instance != null)
+            {
+                SoundManager.Instance.PlayReward();
+            }
         }
 
         Debug.Log($"[RewardSystem] Spawned {(isTaskReward ? "task" : "treat")} reward!");
@@ -98,9 +105,32 @@ public class RewardSystem : MonoBehaviour
             GameObject confetti = Instantiate(confettiPrefab, spawnPos, Quaternion.identity);
             Destroy(confetti, effectDuration);
 
-            if (rewardAudioSource != null && confettiSound != null)
+            if (confettiSound != null && rewardAudioSource != null)
             {
                 rewardAudioSource.PlayOneShot(confettiSound);
+            }
+            else if (SoundManager.Instance != null)
+            {
+                SoundManager.Instance.PlayCelebration();
+            }
+
+            TriggerBuddyCelebration();
+        }
+    }
+
+    private void TriggerBuddyCelebration()
+    {
+        if (BuddyCelebrationController.Instance != null)
+        {
+            BuddyCelebrationController.Instance.Celebrate();
+        }
+        else
+        {
+            CompanionAnimator buddyAnimator = FindObjectOfType<CompanionAnimator>();
+            if (buddyAnimator != null)
+            {
+                buddyAnimator.PlayExcitedReaction();
+                Debug.Log("[RewardSystem] Buddy is celebrating with confetti!");
             }
         }
     }
